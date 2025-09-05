@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>نموذج إدخال البيانات</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>إدخال البيانات</h2>
+    <form id="dataForm">
+      <input type="text" id="name" placeholder="الاسم" required>
+      <input type="text" id="address" placeholder="العنوان" required>
+      <input type="date" id="birthdate" required>
+      <button type="submit">إرسال</button>
+    </form>
+    <div class="message" id="msg"></div>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxUQjuz_KYYA9dKbD6U5HCe63UmBPmdrgMwYru-Y1xwsDR4s75cZZmfba_pVhLpKEpH7Q/exec";
+
+    document.getElementById("dataForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      let data = {
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        birthdate: document.getElementById("birthdate").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => res.text())
+      .then(msg => {
+        document.getElementById("msg").innerText = msg;
+        document.getElementById("dataForm").reset();
+      })
+      .catch(err => {
+        document.getElementById("msg").innerText = "حدث خطأ: " + err;
+      });
+    });
+  </script>
+</body>
+</html>
